@@ -29,13 +29,14 @@
 <section class="hero" id="top">
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <canvas id="net" aria-hidden="true"></canvas>
+  <div class="floaters" aria-hidden="true"><span class="fl f1">Live demos</span><span class="fl f2">Free certificate</span><span class="fl f3">Live project</span><span class="fl f4">Q&amp;A</span><span class="fl f5">Beginner-friendly</span></div>
   <div class="hero-in">
     <p class="by rv">VR Developments presents</p>
     <h1 aria-label="AI UNLOCKED"><span class="t1" data-scr="AI">AI</span><span class="t2" data-scr="UNLOCKED">UNLOCKED</span></h1>
     <p class="tag rv">From Zero to AI-Powered Creator</p>
     <div class="term rv" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="tx" id="typed"></span><span class="caret"></span></div>
     <p class="lede rv">Three parts. Real tools. One project built live from a blank screen. Come see what AI can do when you finally know where to start.</p>
-    <ul class="chips rv"><li>Online workshop</li><li>Beginner-friendly</li><li class="offer"><s>₹299</s> <b data-price>₹9</b> special launch offer</li></ul>
+    <ul class="chips rv"><li>Online workshop</li><li>Beginner-friendly</li><li class="cert-chip">Free participation certificate</li><li class="offer"><s>₹299</s> <b data-price>₹9</b> special launch offer</li></ul>
     <div class="cta rv">
       <a class="btn primary magnet" data-register href="#register">Register now</a>
       <a class="btn ghost magnet" href="#journey">Explore the experience</a>
@@ -44,7 +45,7 @@
   <a class="scroll" href="#journey" aria-label="Scroll down"><span></span></a>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="mq"><span>Online workshop ✦ Beginner-friendly ✦ Live demonstrations ✦ A real project, built live ✦ Q&amp;A ✦ </span><span>Online workshop ✦ Beginner-friendly ✦ Live demonstrations ✦ A real project, built live ✦ Q&amp;A ✦ </span></div></div>
+<div class="marquee" aria-hidden="true"><div class="mq"><span>Online workshop ✦ Beginner-friendly ✦ Live demonstrations ✦ A real project, built live ✦ Q&amp;A ✦ Free participation certificate ✦ </span><span>Online workshop ✦ Beginner-friendly ✦ Live demonstrations ✦ A real project, built live ✦ Q&amp;A ✦ Free participation certificate ✦ </span></div></div>
 
 <section id="journey">
   <h2 class="rv">One workshop, <br>three moments</h2>
@@ -71,6 +72,16 @@
   </div>
 </section>
 
+<section class="unlock-s">
+  <div class="unlock rv spot">
+    <p class="kicker">Try it</p>
+    <h2>Press and hold to unlock</h2>
+    <button class="hold" id="hold" type="button" aria-describedby="holdnote"><span class="fill"></span><span class="lbl" id="holdlbl">Hold to unlock</span></button>
+    <p class="sub" id="holdnote">Hold the button for a moment (or hold Enter).</p>
+    <div class="reveal" id="reveal" hidden><p>Unlocked. Your AI journey starts here.</p><a class="btn primary magnet" data-register href="#register">Register now</a></div>
+  </div>
+</section>
+
 <section>
   <h2 class="rv">Who should join</h2>
   <p class="sub rv">No advanced technical knowledge needed.</p>
@@ -89,12 +100,25 @@
   </div>
 </section>
 
+<section id="cert">
+  <div class="certwrap">
+    <div class="cert-text rv">
+      <h2>Finish with a free participation certificate</h2>
+      <p class="sub">Every participant can receive a participation certificate at no extra cost. Something to show for the day you stopped wondering and started exploring.</p>
+    </div>
+    <div class="cert-card tilt2 rv">
+      <img src="PARTCERT.png" alt="Sample AI UNLOCKED participation certificate" loading="lazy" onerror="this.parentNode.classList.add('nocert');this.remove()">
+      <div class="cert-ph" aria-hidden="true"><b>Participation Certificate</b><span>Preview coming soon</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="price" id="register">
   <div class="card tilt rv">
     <p class="kicker">Special launch offer</p>
     <p class="was"><s>₹299</s></p>
     <p class="now"><span id="cnt" data-price>₹9</span></p>
-    <ul><li>Online workshop</li><li>Beginner-friendly experience</li><li>Three-part learning journey</li><li>Live demonstrations</li><li>Live project</li><li>Q&amp;A</li></ul>
+    <ul><li>Online workshop</li><li>Beginner-friendly experience</li><li>Three-part learning journey</li><li>Live demonstrations</li><li>Live project</li><li>Q&amp;A</li><li>Free participation certificate</li></ul>
     <a class="btn primary big magnet" data-register href="#register" id="reg-btn">Register now</a>
     <p class="soon" id="soon" hidden>Registration is opening soon. Check back shortly.</p>
     <p class="when" id="when" hidden></p>
@@ -110,6 +134,7 @@
   <details><summary>Will there be actual demonstrations?</summary><p>Yes. You will see genuine live demonstrations on real AI websites.</p></details>
   <details><summary>Is the project built live?</summary><p>Yes. A real project is created live, starting from a blank screen.</p></details>
   <details><summary>Can I ask questions?</summary><p>Yes. There is audience interaction and Q&amp;A.</p></details>
+  <details><summary>Is there a certificate?</summary><p>Yes. Participants can receive a free participation certificate.</p></details>
   <details><summary>What is the registration fee?</summary><p><span data-price>₹9</span> as a special launch offer, down from <s>₹299</s>.</p></details>
   <details><summary>Will I need advanced technical skills?</summary><p>No. Curiosity is enough.</p></details>
   </div>

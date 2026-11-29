@@ -60,6 +60,29 @@
   }
   $$('.spot').forEach(function(s){s.addEventListener('mousemove',function(e){var r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 
+  // Hero floaters parallax
+  var fls=$$('.fl');
+  if(fine&&!reduce)$('.hero').addEventListener('mousemove',function(e){var nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;fls.forEach(function(f,i){var k=(i%3+1)*14;f.style.transform='translate('+nx*k+'px,'+ny*k+'px)'})});
+
+  // Cert tilt
+  var cc=$('.tilt2');
+  if(fine&&!reduce){cc.addEventListener('mousemove',function(e){var r=cc.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;cc.style.transform='perspective(900px) rotateY('+px*12+'deg) rotateX('+(-py*12)+'deg)'});cc.addEventListener('mouseleave',function(){cc.style.transform=''})}
+
+  // Hold to unlock
+  var hb=$('#hold'),fill=$('.fill',hb),lbl=$('#holdlbl'),tm=null,st=0,raf;
+  function burst(){
+    if(reduce)return;var r=hb.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cl=['#7c5cff','#ff4fa3','#3de0ff','#ffb547'];
+    for(var i=0;i<46;i++){var p=document.createElement('i');p.className='conf';p.style.left=cx+'px';p.style.top=cy+'px';p.style.background=cl[i%4];document.body.appendChild(p);
+      var a=Math.random()*6.283,v=120+Math.random()*260;
+      p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*v+'px,'+(Math.sin(a)*v+140)+'px) rotate('+Math.random()*720+'deg)',opacity:0}],{duration:1200+Math.random()*600,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=(function(n){return function(){n.remove()}})(p)}
+  }
+  function done(){hb.classList.add('done');fill.style.width='100%';lbl.textContent='Unlocked ✦';$('#holdnote').hidden=true;$('#reveal').hidden=false;burst()}
+  function begin(){if(hb.classList.contains('done'))return;st=performance.now();(function s(t){var p=Math.min(1,(t-st)/1100);fill.style.width=p*100+'%';if(p>=1)done();else raf=requestAnimationFrame(s)})(st)}
+  function stop(){if(hb.classList.contains('done'))return;cancelAnimationFrame(raf);fill.style.transition='width .3s';fill.style.width='0';setTimeout(function(){fill.style.transition=''},320)}
+  hb.addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(function(ev){hb.addEventListener(ev,stop)});
+  hb.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();begin()}});
+  hb.addEventListener('keyup',stop);
+
   // Format tabs
   var info=['Carefully prepared prerecorded educational lessons keep the learning clear and consistent.','A live presenter hosts and guides the session in a screen-first, voice-guided format. No webcam needed.','Genuine live demonstrations using actual AI websites, so you see the real thing, not mockups.','A real project created live from a blank screen, with step-by-step explanations.','Audience interaction and Q&A, so your curiosity has somewhere to go.'];
   var tabs=$$('.tabs button'),panel=$('#panel');
