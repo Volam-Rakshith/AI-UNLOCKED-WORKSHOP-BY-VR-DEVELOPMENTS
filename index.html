@@ -117,8 +117,14 @@
       <p class="sub">Every participant can receive a participation certificate at no extra cost. Something to show for the day you stopped wondering and started exploring.</p>
     </div>
     <div class="cert-card tilt2 rv">
-      <img src="PARTCERT.png" alt="Sample AI UNLOCKED participation certificate" loading="lazy" onerror="this.parentNode.classList.add('nocert');this.remove()">
-      <div class="cert-ph" aria-hidden="true"><b>Participation Certificate</b><span>Preview coming soon</span></div>
+      <div class="cert-stage locked" id="certstage">
+        <img src="PARTCERT.png" alt="AI UNLOCKED participation certificate" loading="lazy" onerror="this.parentNode.classList.add('nocert');this.remove()">
+        <div class="cert-ph" aria-hidden="true"><small>AI UNLOCKED · VR Developments</small><b>Certificate of Participation</b><span>Your Name Here</span></div>
+        <div class="cert-lock" id="certlock">
+          <button class="hold" id="certhold" type="button"><span class="fill"></span><span class="lbl">Hold to view certificate</span></button>
+          <p>Hold the button (or hold Enter) to reveal it.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>

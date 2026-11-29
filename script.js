@@ -68,20 +68,43 @@
   var cc=$('.tilt2');
   if(fine&&!reduce){cc.addEventListener('mousemove',function(e){var r=cc.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;cc.style.transform='perspective(900px) rotateY('+px*12+'deg) rotateX('+(-py*12)+'deg)'});cc.addEventListener('mouseleave',function(){cc.style.transform=''})}
 
-  // Hold to unlock
-  var hb=$('#hold'),fill=$('.fill',hb),lbl=$('#holdlbl'),tm=null,st=0,raf;
-  function burst(){
-    if(reduce)return;var r=hb.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cl=['#7c5cff','#ff4fa3','#3de0ff','#ffb547'];
-    for(var i=0;i<46;i++){var p=document.createElement('i');p.className='conf';p.style.left=cx+'px';p.style.top=cy+'px';p.style.background=cl[i%4];document.body.appendChild(p);
-      var a=Math.random()*6.283,v=120+Math.random()*260;
-      p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*v+'px,'+(Math.sin(a)*v+140)+'px) rotate('+Math.random()*720+'deg)',opacity:0}],{duration:1200+Math.random()*600,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=(function(n){return function(){n.remove()}})(p)}
+  // Confetti
+  function confetti(cx,cy,n,power,fall){
+    if(reduce)return;var cl=['#7c5cff','#ff4fa3','#3de0ff','#ffb547','#ffffff','#7dff9a'];
+    for(var i=0;i<n;i++){var p=document.createElement('i');p.className='conf';
+      var w=6+Math.random()*8;p.style.cssText='left:'+cx+'px;top:'+cy+'px;width:'+w+'px;height:'+(Math.random()<.4?w:w*1.6)+'px;background:'+cl[i%cl.length]+(Math.random()<.3?';border-radius:50%':'');
+      document.body.appendChild(p);
+      var a=fall?Math.PI/2+(Math.random()-.5)*.6:Math.random()*6.283,v=power*(.4+Math.random()),dx=Math.cos(a)*v,dy=Math.sin(a)*v+(fall?innerHeight*.9:200+Math.random()*200);
+      p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate('+(Math.random()*1080-540)+'deg)',opacity:0}],{duration:1600+Math.random()*1400,easing:'cubic-bezier(.12,.7,.3,1)',delay:fall?Math.random()*500:0}).onfinish=(function(n){return function(){n.remove()}})(p);
+    }
   }
-  function done(){hb.classList.add('done');fill.style.width='100%';burst();setTimeout(function(){$('#lockui').hidden=true;var o=$('#offer');o.hidden=false;o.style.animation='pop .7s';countUp()},650)}
-  function begin(){if(hb.classList.contains('done'))return;st=performance.now();(function s(t){var p=Math.min(1,(t-st)/1100);fill.style.width=p*100+'%';if(p>=1)done();else raf=requestAnimationFrame(s)})(st)}
-  function stop(){if(hb.classList.contains('done'))return;cancelAnimationFrame(raf);fill.style.transition='width .3s';fill.style.width='0';setTimeout(function(){fill.style.transition=''},320)}
-  hb.addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(function(ev){hb.addEventListener(ev,stop)});
-  hb.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();begin()}});
-  hb.addEventListener('keyup',stop);
+  function celebrate(el){
+    var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    confetti(cx,cy,90,420);
+    setTimeout(function(){confetti(0,innerHeight*.75,60,700);confetti(innerWidth,innerHeight*.75,60,-700)},250);
+    setTimeout(function(){for(var k=0;k<5;k++)confetti(innerWidth*(k+.5)/5,-10,30,60,true)},450);
+    setTimeout(function(){confetti(cx,cy,70,520)},900);
+  }
+
+  // Generic press-and-hold button
+  function makeHold(btn,ms,onDone){
+    var fill=$('.fill',btn),raf,st;
+    function begin(){if(btn.classList.contains('done'))return;st=performance.now();(function s(t){var p=Math.min(1,(t-st)/ms);fill.style.width=p*100+'%';if(p>=1){btn.classList.add('done');onDone()}else raf=requestAnimationFrame(s)})(st)}
+    function stop(){if(btn.classList.contains('done'))return;cancelAnimationFrame(raf);fill.style.transition='width .3s';fill.style.width='0';setTimeout(function(){fill.style.transition=''},320)}
+    btn.addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(function(ev){btn.addEventListener(ev,stop)});
+    btn.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();begin()}});
+    btn.addEventListener('keyup',stop);
+  }
+  var hb=$('#hold');
+  makeHold(hb,1100,function(){
+    celebrate(hb);
+    setTimeout(function(){$('#lockui').hidden=true;var o=$('#offer');o.hidden=false;o.style.animation='pop .7s';countUp()},700);
+  });
+  var ch=$('#certhold');
+  makeHold(ch,1100,function(){
+    celebrate(ch);
+    setTimeout(function(){$('#certstage').classList.remove('locked')},350);
+  });
 
   // Format tabs
   var info=['A live workshop from start to finish, with clear, beginner-friendly explanations at every step.','A live presenter hosts and guides the session in a screen-first, voice-guided format. No webcam needed.','Genuine live demonstrations using actual AI websites, so you see the real thing, not mockups.','A real project created live from a blank screen, with step-by-step explanations.','Audience interaction and Q&A, so your curiosity has somewhere to go.'];
