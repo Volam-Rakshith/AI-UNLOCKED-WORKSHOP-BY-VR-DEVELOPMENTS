@@ -151,7 +151,7 @@ footer{text-align:center;padding:4rem 1.2rem 3rem;color:var(--mute);border-top:1
 .fl{position:absolute;padding:.55rem 1.1rem;border-radius:16px;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2);font-weight:700;font-size:.95rem;box-shadow:0 10px 40px rgba(0,0,0,.35);animation:bob 6s ease-in-out infinite;transition:transform .2s}
 .f1{left:6%;top:24%}.f2{right:6%;top:20%;border-color:rgba(255,181,71,.6);color:var(--amber);animation-delay:-2s}
 .f3{left:9%;bottom:20%;animation-delay:-3s}.f4{right:10%;bottom:24%;animation-delay:-1s}.f5{right:22%;bottom:10%;animation-delay:-4s}
-@media(max-width:900px){.fl{font-size:.8rem;padding:.4rem .8rem}.f1{left:3%;top:13%}.f2{right:3%;top:13%}.f3{left:3%;bottom:9%}.f4{right:4%;bottom:12%}.f5{display:none}}
+@media(max-width:900px){.floaters{display:none}}
 .cert-chip{background:rgba(255,181,71,.15);border-color:rgba(255,181,71,.55)!important;color:var(--amber)}
 
 /* hold to unlock */
@@ -178,3 +178,5 @@ footer{text-align:center;padding:4rem 1.2rem 3rem;color:var(--mute);border-top:1
 .cert-ph{display:none}
 .nocert .cert-ph{display:grid;place-items:center;align-content:center;gap:.4rem;aspect-ratio:1.4/1;text-align:center;background:linear-gradient(135deg,rgba(124,92,255,.3),rgba(255,79,163,.2));margin:12px;border:2px dashed rgba(255,181,71,.6);border-radius:12px}
 .cert-ph b{font-family:Unbounded;font-size:1.3rem}.cert-ph span{color:var(--mute)}
+
+.lede{font-family:Unbounded;font-weight:800;font-size:clamp(1.15rem,3.4vw,1.8rem);line-height:1.35;color:var(--text)!important;max-width:none}

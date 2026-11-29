@@ -76,7 +76,7 @@
       var a=Math.random()*6.283,v=120+Math.random()*260;
       p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*v+'px,'+(Math.sin(a)*v+140)+'px) rotate('+Math.random()*720+'deg)',opacity:0}],{duration:1200+Math.random()*600,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=(function(n){return function(){n.remove()}})(p)}
   }
-  function done(){hb.classList.add('done');fill.style.width='100%';lbl.textContent='Unlocked ✦';$('#holdnote').hidden=true;$('#reveal').hidden=false;burst()}
+  function done(){hb.classList.add('done');fill.style.width='100%';lbl.textContent='Unlocked ✦';$('#holdnote').textContent='Unlocked. Get your phone. Get ready to learn something new.';burst()}
   function begin(){if(hb.classList.contains('done'))return;st=performance.now();(function s(t){var p=Math.min(1,(t-st)/1100);fill.style.width=p*100+'%';if(p>=1)done();else raf=requestAnimationFrame(s)})(st)}
   function stop(){if(hb.classList.contains('done'))return;cancelAnimationFrame(raf);fill.style.transition='width .3s';fill.style.width='0';setTimeout(function(){fill.style.transition=''},320)}
   hb.addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(function(ev){hb.addEventListener(ev,stop)});
@@ -84,7 +84,7 @@
   hb.addEventListener('keyup',stop);
 
   // Format tabs
-  var info=['Carefully prepared prerecorded educational lessons keep the learning clear and consistent.','A live presenter hosts and guides the session in a screen-first, voice-guided format. No webcam needed.','Genuine live demonstrations using actual AI websites, so you see the real thing, not mockups.','A real project created live from a blank screen, with step-by-step explanations.','Audience interaction and Q&A, so your curiosity has somewhere to go.'];
+  var info=['A live workshop from start to finish, with clear, beginner-friendly explanations at every step.','A live presenter hosts and guides the session in a screen-first, voice-guided format. No webcam needed.','Genuine live demonstrations using actual AI websites, so you see the real thing, not mockups.','A real project created live from a blank screen, with step-by-step explanations.','Audience interaction and Q&A, so your curiosity has somewhere to go.'];
   var tabs=$$('.tabs button'),panel=$('#panel');
   function show(i){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k==i)});panel.textContent=info[i];panel.style.animation='none';panel.offsetWidth;panel.style.animation=''}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i)})});show(0);
