@@ -180,3 +180,6 @@ footer{text-align:center;padding:4rem 1.2rem 3rem;color:var(--mute);border-top:1
 .cert-ph b{font-family:Unbounded;font-size:1.3rem}.cert-ph span{color:var(--mute)}
 
 .lede{font-family:Unbounded;font-weight:800;font-size:clamp(1.15rem,3.4vw,1.8rem);line-height:1.35;color:var(--text)!important;max-width:none}
+
+.unlock .card{margin-top:.5rem;text-align:center}
+#lockui[hidden],#offer[hidden]{display:none}

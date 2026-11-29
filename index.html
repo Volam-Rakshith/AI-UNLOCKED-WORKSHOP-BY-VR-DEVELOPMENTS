@@ -72,12 +72,23 @@
   </div>
 </section>
 
-<section class="unlock-s">
+<section class="unlock-s" id="register">
   <div class="unlock rv spot">
-    <p class="kicker">Try it</p>
-    <h2>Press and hold to unlock</h2>
-    <button class="hold" id="hold" type="button" aria-describedby="holdnote"><span class="fill"></span><span class="lbl" id="holdlbl">Hold to unlock</span></button>
-    <p class="sub" id="holdnote">Hold the button for a moment (or hold Enter).</p>
+    <div id="lockui">
+      <p class="kicker">Special launch offer</p>
+      <h2>Hold to unlock the price</h2>
+      <button class="hold" id="hold" type="button" aria-describedby="holdnote"><span class="fill"></span><span class="lbl" id="holdlbl">Hold to unlock</span></button>
+      <p class="sub" id="holdnote">Hold the button for a moment (or hold Enter).</p>
+    </div>
+    <div class="card tilt" id="offer" hidden>
+    <p class="kicker">Special launch offer</p>
+    <p class="was"><s>₹299</s></p>
+    <p class="now"><span id="cnt" data-price>₹9</span></p>
+    <ul><li>Online workshop</li><li>Beginner-friendly experience</li><li>Three-part learning journey</li><li>Live demonstrations</li><li>Live project</li><li>Q&amp;A</li><li>Free participation certificate</li></ul>
+    <a class="btn primary big magnet" data-register href="#register" id="reg-btn">Register now</a>
+    <p class="soon" id="soon" hidden>Registration is opening soon. Check back shortly.</p>
+    <p class="when" id="when" hidden></p>
+  </div>
   </div>
 </section>
 
@@ -109,18 +120,6 @@
       <img src="PARTCERT.png" alt="Sample AI UNLOCKED participation certificate" loading="lazy" onerror="this.parentNode.classList.add('nocert');this.remove()">
       <div class="cert-ph" aria-hidden="true"><b>Participation Certificate</b><span>Preview coming soon</span></div>
     </div>
-  </div>
-</section>
-
-<section class="price" id="register">
-  <div class="card tilt rv">
-    <p class="kicker">Special launch offer</p>
-    <p class="was"><s>₹299</s></p>
-    <p class="now"><span id="cnt" data-price>₹9</span></p>
-    <ul><li>Online workshop</li><li>Beginner-friendly experience</li><li>Three-part learning journey</li><li>Live demonstrations</li><li>Live project</li><li>Q&amp;A</li><li>Free participation certificate</li></ul>
-    <a class="btn primary big magnet" data-register href="#register" id="reg-btn">Register now</a>
-    <p class="soon" id="soon" hidden>Registration is opening soon. Check back shortly.</p>
-    <p class="when" id="when" hidden></p>
   </div>
 </section>
 

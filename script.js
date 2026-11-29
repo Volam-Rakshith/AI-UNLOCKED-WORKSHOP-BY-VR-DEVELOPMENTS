@@ -7,11 +7,11 @@
   $$('s').forEach(function(e){if(c.originalPrice)e.textContent=c.originalPrice});
   $('#yr').textContent=new Date().getFullYear();
   var live=!!c.registrationUrl;
-  $$('[data-register]').forEach(function(a){
+  $$('#reg-btn').forEach(function(a){
     if(live){a.href=c.registrationUrl;a.target='_blank';a.rel='noopener'}
-    else if(a.id==='reg-btn'){a.removeAttribute('href');a.setAttribute('role','button');a.setAttribute('aria-disabled','true');a.textContent='Registration opening soon';a.tabIndex=-1}
+    else{a.removeAttribute('href');a.setAttribute('role','button');a.setAttribute('aria-disabled','true');a.textContent='Registration opening soon';a.tabIndex=-1}
   });
-  if(!live)$('#soon').hidden=false;
+  $('#soon').hidden=live;
   var d=[c.eventDate,c.eventTime].filter(Boolean).join(' · ');
   if(d){$('#when').textContent=d;$('#when').hidden=false}
   if(c.contactUrl){$('#contact').href=c.contactUrl;$('#contact').hidden=false}
@@ -76,7 +76,7 @@
       var a=Math.random()*6.283,v=120+Math.random()*260;
       p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*v+'px,'+(Math.sin(a)*v+140)+'px) rotate('+Math.random()*720+'deg)',opacity:0}],{duration:1200+Math.random()*600,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=(function(n){return function(){n.remove()}})(p)}
   }
-  function done(){hb.classList.add('done');fill.style.width='100%';lbl.textContent='Unlocked ✦';$('#holdnote').textContent='Unlocked. Get your phone. Get ready to learn something new.';burst()}
+  function done(){hb.classList.add('done');fill.style.width='100%';burst();setTimeout(function(){$('#lockui').hidden=true;var o=$('#offer');o.hidden=false;o.style.animation='pop .7s';countUp()},650)}
   function begin(){if(hb.classList.contains('done'))return;st=performance.now();(function s(t){var p=Math.min(1,(t-st)/1100);fill.style.width=p*100+'%';if(p>=1)done();else raf=requestAnimationFrame(s)})(st)}
   function stop(){if(hb.classList.contains('done'))return;cancelAnimationFrame(raf);fill.style.transition='width .3s';fill.style.width='0';setTimeout(function(){fill.style.transition=''},320)}
   hb.addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(function(ev){hb.addEventListener(ev,stop)});
@@ -89,9 +89,9 @@
   function show(i){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k==i)});panel.textContent=info[i];panel.style.animation='none';panel.offsetWidth;panel.style.animation=''}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i)})});show(0);
 
-  // Price count-down on view (299 -> price)
+  // Price count-down (299 -> price), runs when the offer unlocks
   var cnt=$('#cnt'),target=parseInt((c.price||'').replace(/\D/g,''),10),start=parseInt((c.originalPrice||'').replace(/\D/g,''),10),sym=(c.price||'').replace(/[\d\s]/g,'');
-  if(!reduce&&target&&start)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var t0=performance.now();(function s(t){var p=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-p,3);cnt.textContent=sym+Math.round(start+(target-start)*e);if(p<1)requestAnimationFrame(s)})(t0)}},{threshold:.5}).observe(cnt);
+  function countUp(){if(reduce||!target||!start)return;var t0=performance.now();(function s(t){var p=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-p,3);cnt.textContent=sym+Math.round(start+(target-start)*e);if(p<1)requestAnimationFrame(s)})(t0)}
 
   // Hero neural network reacting to the mouse
   var cv=$('#net'),x=cv.getContext('2d'),W,H,P=[],m={x:-999,y:-999},cols=['124,92,255','255,79,163','61,224,255'];
