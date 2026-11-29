@@ -60,9 +60,6 @@
   }
   $$('.spot').forEach(function(s){s.addEventListener('mousemove',function(e){var r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 
-  // Hero floaters parallax
-  var fls=$$('.fl');
-  if(fine&&!reduce)$('.hero').addEventListener('mousemove',function(e){var nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;fls.forEach(function(f,i){var k=(i%3+1)*14;f.style.transform='translate('+nx*k+'px,'+ny*k+'px)'})});
 
   // Cert tilt
   var cc=$('.tilt2');
